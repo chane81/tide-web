@@ -9,6 +9,10 @@ describe("formatCurrency", () => {
     expect(formatCurrency(48230.7)).toBe("$48,231");
   });
 
+  it("음수는 부호를 달러 기호 앞에 쓴다", () => {
+    expect(formatCurrency(-1234)).toBe("-$1,234");
+  });
+
   it("compact면 짧게 쓴다", () => {
     expect(formatCurrency(48230, { compact: true })).toBe("$4.8만");
   });
@@ -29,6 +33,14 @@ describe("formatPercent", () => {
 describe("formatNumber", () => {
   it("천 단위로 구분한다", () => {
     expect(formatNumber(4862)).toBe("4,862");
+    expect(formatNumber(1234567)).toBe("1,234,567");
+    expect(formatNumber(0)).toBe("0");
+  });
+
+  it("음수 부호를 남기고 소수는 셋째 자리까지 쓴다", () => {
+    expect(formatNumber(-4862)).toBe("-4,862");
+    expect(formatNumber(1234.5)).toBe("1,234.5");
+    expect(formatNumber(0.12345)).toBe("0.123");
   });
 });
 

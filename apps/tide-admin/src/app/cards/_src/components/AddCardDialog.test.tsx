@@ -22,6 +22,23 @@ describe("AddCardDialog", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("카드 번호·만료일·CVC는 숫자만 받아 틀에 맞춘다", async () => {
+    const user = userEvent.setup();
+    render(<AddCardDialog />);
+
+    await user.click(screen.getByRole("button", { name: "카드 추가" }));
+    const number = screen.getByLabelText(/카드 번호/);
+    const expiry = screen.getByLabelText(/만료일/);
+    const cvc = screen.getByLabelText(/CVC/);
+    await user.type(number, "4111a1111111111119");
+    await user.type(expiry, "0130");
+    await user.type(cvc, "012");
+
+    expect(number).toHaveValue("4111 1111 1111 1111");
+    expect(expiry).toHaveValue("01/30");
+    expect(cvc).toHaveValue("012");
+  });
+
   it("입력해 추가하면 닫히고 완료 Toast가 뜬다", async () => {
     const user = userEvent.setup();
     render(

@@ -2,7 +2,10 @@
 
 tide 0.11.4(`@tide-design/components`·`icons`) 패키지로 대시보드 다섯 화면(개요·매출·카드·고객·설정)을 만들면서 부족했던 점을 모은다. tide 저장소에 이슈로 옮길 후보다.
 
-- 지금 쓰는 버전: **0.15.0**(2026-11-15 올림). 0.13.0·0.14.0은 npm에 배포되지 않아 0.12.0에서 바로 올렸다. 바뀐 점은 셋이다.
+- 지금 쓰는 버전: **0.24.0**(2026-12-02, 0.19.0에서 올림). 숫자 표시와 입력에 새 API를 쓴다.
+  - `formatNumber`: 앱의 `formatNumber`와 `formatCurrency` 기본 형식이 안에서 쓴다. 0.24.0부터 `groupStyle`을 줘야 묶이므로 `3`을 넘긴다. 음수 부호도 `allowNegative`를 줘야 남는다.
+  - `NumberFormatInput`: 카드 추가의 카드 번호·만료일·CVC를 `mask`로 받는다.
+- 0.15.0 기록(2026-11-15 올림). 0.13.0·0.14.0은 npm에 배포되지 않아 0.12.0에서 바로 올렸다. 바뀐 점은 셋이다.
   - 0.13.0: primary solid(blue-600)가 `#1e7bd8`에서 `#2f6fe0`으로(흰 글자 4.30:1 → 4.70:1, tide ADR 0033).
   - 0.14.0: `focus-ring`이 요소에 붙은 2px 링(accent border) + 바깥 3px halo로(tide ADR 0034). solid Button·IconButton·켜진 Switch는 링 안쪽에 canvas 2px 틈.
   - 0.15.0: 고른 Radio가 canvas 바탕 + 2px accent 테두리 + 가운데 점으로, 고른 것 없는 Radio 묶음이 모두 채워지던 버그 수정, 오류 Radio 점·Checkbox 채움도 danger(tide ADR 0035).
@@ -53,6 +56,7 @@ tide 0.11.4(`@tide-design/components`·`icons`) 패키지로 대시보드 다섯
 | P3   | `Link`를 `<button>`으로 렌더하면 손가락 커서가 없음 | `className="cursor-pointer"`(`CustomerRow.tsx`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `render`가 button이어도 링크 커서                                                |
 | P3   | 표 안처럼 문장 밖에서 쓰는 링크 모양 없음           | `Link`는 늘 밑줄이라 고객 표 이름이 행마다 밑줄로 줄지음. `no-underline hover:underline`으로 덮어씀(`CustomerRow.tsx`)                                                                                                                                                                                                                                                                                                                                                                                                               | 밑줄을 가리킬 때만 보이는 `underline="hover"` 같은 선택지                        |
 | P3   | 내비게이션용 링크 모양 없음                         | 사이드바 메뉴는 `Button`(ghost·neutral, `noPressScale`)을 `render={<NextLink />}`로 렌더. hover·누름 배경·포커스 링은 Button 것을 쓰고, 왼쪽 정렬(`w-full justify-start`)·흐린 글자(`text-muted`)·활성 배경(`cn`으로 `active`일 때 `bg-active`)은 className으로 덮어씀(`SidebarNavLink.tsx`, `constants/navRowClass.ts`). 2depth는 `Accordion` 패널이 `hidden`으로 접혀 높이 애니메이션을 줄 수 없어 `Button` + grid 행 전환으로 조립하고, tide easing에 `out`만 있어 펼침은 Tailwind 기본 `ease-in-out`을 씀(`SidebarNavGroup.tsx`) | 블록형 내비게이션 링크(밑줄 없음, hover·active 배경). Sidebar가 생기면 함께 해결 |
+| P3   | `formatNumber`에 짧은 표기·퍼센트·`+` 부호 없음     | 차트 축의 `$4.8만`(`apps/tide-admin/src/libs/formatCurrency.ts`의 `compact`)과 비율·증감률 `48.2%`·`+12.3%`(`apps/tide-admin/src/libs/formatPercent.ts`)는 `Intl.NumberFormat`을 그대로 씀                                                                                                                                                                                                                                                                                                                                           | 짧은 표기, 비율을 퍼센트로 바꾸는 옵션, 양수에 `+`를 붙이는 옵션                 |
 
 ## 토큰·테마
 
@@ -114,7 +118,7 @@ tide를 소개하는 마케팅 사이트(`apps/tide-site`, 라우트마다 정�
 
 ## 쓰지 않은 tide 컴포넌트
 
-다섯 화면에서 쓰지 않은 것과 이유다. 나머지(Avatar, Badge, Breadcrumb, Button, Card, Checkbox, CheckboxGroup, Combobox, Dialog, AlertDialog, Field, IconButton, Input, Link, Menu, Pagination, Progress, Radio, RadioGroup, Select, Separator, Skeleton, Switch, Table, Tabs, Textarea, Toast, Alert)는 실제 화면에서 썼다.
+다섯 화면에서 쓰지 않은 것과 이유다. 나머지(Avatar, Badge, Breadcrumb, Button, Card, Checkbox, CheckboxGroup, Combobox, Dialog, AlertDialog, Field, IconButton, Input, Link, Menu, NumberFormatInput, Pagination, Progress, Radio, RadioGroup, Select, Separator, Skeleton, Switch, Table, Tabs, Textarea, Toast, Alert)는 실제 화면에서 썼다.
 
 | 컴포넌트       | 쓰지 않은 이유                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
