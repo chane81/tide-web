@@ -11,6 +11,7 @@ import {
   DialogTrigger,
   Field,
   Input,
+  NumberFormatInput,
 } from "@tide-design/components";
 import { PlusIcon } from "@tide-design/icons";
 import { type FormEvent, useState } from "react";
@@ -43,19 +44,24 @@ export function AddCardDialog() {
             <Input name="nickname" placeholder="예: 업무용" />
           </Field>
           <Field label="카드 번호" required>
-            <Input
+            <NumberFormatInput
               name="number"
-              inputMode="numeric"
+              mask="#### #### #### ####"
               autoComplete="cc-number"
               placeholder="0000 0000 0000 0000"
             />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="만료일" required>
-              <Input name="expiry" autoComplete="cc-exp" placeholder="MM/YY" />
+              <NumberFormatInput
+                name="expiry"
+                mask="##/##"
+                autoComplete="cc-exp"
+                placeholder="MM/YY"
+              />
             </Field>
             <Field label="CVC" required>
-              <Input name="cvc" inputMode="numeric" autoComplete="cc-csc" placeholder="123" />
+              <NumberFormatInput name="cvc" mask="####" autoComplete="cc-csc" placeholder="123" />
             </Field>
           </div>
           <DialogFooter>
