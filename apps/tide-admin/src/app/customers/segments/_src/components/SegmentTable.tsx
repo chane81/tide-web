@@ -30,10 +30,11 @@ export function SegmentTable({ segments, loading }: SegmentTableProps) {
         <TableHead>
           <TableRow>
             <TableHeaderCell>세그먼트</TableHeaderCell>
-            <TableHeaderCell>고객 수</TableHeaderCell>
+            {/* 숫자 열 폭을 머리 칸에서 정한다. 내용 폭을 따르면 Skeleton에서 숫자로 바뀔 때 열이 움직인다. */}
+            <TableHeaderCell className="w-20">고객 수</TableHeaderCell>
             <TableHeaderCell className="hidden md:table-cell">비중</TableHeaderCell>
-            <TableHeaderCell className="hidden sm:table-cell">총 결제</TableHeaderCell>
-            <TableHeaderCell className="hidden lg:table-cell">평균 결제</TableHeaderCell>
+            <TableHeaderCell className="hidden w-28 sm:table-cell">총 결제</TableHeaderCell>
+            <TableHeaderCell className="hidden w-28 lg:table-cell">평균 결제</TableHeaderCell>
           </TableRow>
         </TableHead>
         <TableBody>
