@@ -4,17 +4,12 @@ import { formatCurrency } from "@/libs/formatCurrency";
 import { formatNumber } from "@/libs/formatNumber";
 import { formatPercent } from "@/libs/formatPercent";
 
-import type { Customer } from "../apis/customers/customers.types";
-import { summarizeCustomers } from "../libs/summarizeCustomers";
+import { getCustomerSummary } from "../apis/customers/customers.api";
 import { CustomerSummaryCard } from "./CustomerSummaryCard";
 
-export interface CustomerSummaryProps {
-  customers: Customer[];
-}
-
-/** 고객 표 위 요약 지표 네 칸: 전체 고객, 활성, 휴면, 총 결제 금액 */
-export function CustomerSummary({ customers }: CustomerSummaryProps) {
-  const summary = summarizeCustomers(customers);
+/** 고객 표 위 요약 지표 네 칸: 전체 고객, 활성, 휴면, 총 결제 금액. 요청마다 읽으므로 `<Suspense>` 안에 둔다. */
+export async function CustomerSummary() {
+  const summary = await getCustomerSummary();
   const share = (count: number) =>
     `전체의 ${formatPercent(summary.total === 0 ? 0 : count / summary.total)}`;
 
