@@ -103,6 +103,8 @@ describe("CustomerTable", () => {
 
     await user.type(screen.getByRole("searchbox", { name: "이름·이메일 검색" }), "없는 고객");
     expect(screen.getByText("조건에 맞는 고객이 없습니다")).toBeInTheDocument();
+    // 안내는 표 밖에 둔다(표 안 colSpan 칸이면 좁은 화면에서 머리 칸이 어긋난다).
+    expect(bodyRows()).toHaveLength(0);
 
     await user.click(screen.getByRole("button", { name: "검색 초기화" }));
     expect(bodyRows()).toHaveLength(CUSTOMERS_PAGE_SIZE);

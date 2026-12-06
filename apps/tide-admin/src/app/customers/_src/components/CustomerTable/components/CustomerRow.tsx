@@ -27,7 +27,7 @@ export function CustomerRow({ customer, selected, onToggle, onOpen }: CustomerRo
       data-selected={selected || undefined}
       className="cursor-pointer data-selected:bg-active"
     >
-      <TableCell className="w-10" onClick={(event) => event.stopPropagation()}>
+      <TableCell onClick={(event) => event.stopPropagation()}>
         <Checkbox
           aria-label={`${customer.name} 선택`}
           checked={selected}
@@ -45,28 +45,29 @@ export function CustomerRow({ customer, selected, onToggle, onOpen }: CustomerRo
             className="hidden sm:inline-flex"
           />
           <div className="flex min-w-0 flex-col items-start">
-            <div className="flex items-center gap-2">
+            {/* 칸 폭이 고정이라(table-fixed) 이름이 길면 넘치지 않게 말줄임하고, Badge는 줄이지 않는다. 전체 이름은 상세에서. */}
+            <div className="flex max-w-full items-center gap-2">
               <Link
                 color="neutral"
                 render={<button type="button" aria-label={`${customer.name} 상세 보기`} />}
                 // 표 안 이름은 문장 속 링크가 아니라 행마다 밑줄이 줄지어 시끄럽다. 가리킬 때만 밑줄을 보인다.
-                className="cursor-pointer text-label-md no-underline hover:underline"
+                className="min-w-0 cursor-pointer truncate text-label-md no-underline hover:underline"
               >
                 {customer.name}
               </Link>
               {/* 아주 좁은 화면에서는 상태 열을 숨기고 이름 옆에 보인다. */}
-              <Badge color={status.color} size="sm" className="sm:hidden">
+              <Badge color={status.color} size="sm" className="shrink-0 sm:hidden">
                 {status.label}
               </Badge>
             </div>
-            {/* 좁은 화면에서는 이메일 열을 숨기고 이름 아래에 보인다. 아주 좁으면 말줄임(전체는 상세에서). */}
-            <span className="max-w-32 truncate text-caption text-muted sm:max-w-none xl:hidden">
+            {/* 좁은 화면에서는 이메일 열을 숨기고 이름 아래에 보인다. 칸보다 길면 말줄임(전체는 상세에서). */}
+            <span className="max-w-full truncate text-caption text-muted xl:hidden">
               {customer.email}
             </span>
           </div>
         </div>
       </TableCell>
-      <TableCell className="hidden text-muted xl:table-cell">{customer.email}</TableCell>
+      <TableCell className="hidden truncate text-muted xl:table-cell">{customer.email}</TableCell>
       <TableCell className="hidden sm:table-cell">
         <Badge color={status.color} size="sm">
           {status.label}

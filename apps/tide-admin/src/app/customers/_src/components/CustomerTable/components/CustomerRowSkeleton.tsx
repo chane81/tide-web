@@ -6,20 +6,20 @@ import { SkeletonText } from "@/components/SkeletonText";
 export function CustomerRowSkeleton() {
   return (
     <TableRow aria-hidden="true">
-      <TableCell className="w-10">
+      <TableCell>
         <Skeleton variant="rect" className="size-4" />
       </TableCell>
       <TableCell>
         <div className="flex items-center gap-3">
           <Skeleton variant="circle" size="sm" className="hidden sm:block" />
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <SkeletonText className="w-16 text-label-md" />
-            <SkeletonText className="w-32 text-caption xl:hidden" />
+            <SkeletonText className="w-32 max-w-full text-caption xl:hidden" />
           </div>
         </div>
       </TableCell>
       <TableCell className="hidden xl:table-cell">
-        <SkeletonText className="w-44" />
+        <SkeletonText className="w-44 max-w-full" />
       </TableCell>
       <TableCell className="hidden sm:table-cell">
         <Skeleton variant="rect" className="h-5 w-10 rounded-sm" />
