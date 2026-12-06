@@ -96,10 +96,12 @@ export function CustomerTable({ customers = NO_CUSTOMERS, loading }: CustomerTab
         onDelete={handleDelete}
       />
       <div className="overflow-x-auto">
-        <Table aria-labelledby="customers-title">
+        {/* 열 폭을 내용이 아니라 머리 칸에서 정한다. 내용을 따르면 Skeleton → 고객, 페이지·정렬이 바뀔 때마다 열이 움직인다.
+            폭을 안 준 이름·이메일 열이 남는 폭을 나눠 갖는다. */}
+        <Table aria-labelledby="customers-title" className="table-fixed">
           <TableHead>
             <TableRow>
-              <TableHeaderCell className="w-10">
+              <TableHeaderCell className="w-12">
                 <Checkbox
                   aria-label="검색 결과 전체 선택"
                   size="sm"
@@ -113,15 +115,20 @@ export function CustomerTable({ customers = NO_CUSTOMERS, loading }: CustomerTab
                 이름
               </SortableHeaderCell>
               <TableHeaderCell className="hidden xl:table-cell">이메일</TableHeaderCell>
-              <TableHeaderCell className="hidden sm:table-cell">상태</TableHeaderCell>
+              <TableHeaderCell className="hidden w-20 sm:table-cell">상태</TableHeaderCell>
               <SortableHeaderCell
                 {...sortProps("joinedAt")}
-                className="hidden md:table-cell"
+                className="hidden w-36 md:table-cell"
                 disabled={loading}
               >
                 가입일
               </SortableHeaderCell>
-              <SortableHeaderCell {...sortProps("totalSpent")} align="end" disabled={loading}>
+              <SortableHeaderCell
+                {...sortProps("totalSpent")}
+                align="end"
+                className="w-28"
+                disabled={loading}
+              >
                 결제 금액
               </SortableHeaderCell>
             </TableRow>

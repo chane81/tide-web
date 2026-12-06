@@ -27,7 +27,7 @@ export function CustomerRow({ customer, selected, onToggle, onOpen }: CustomerRo
       data-selected={selected || undefined}
       className="cursor-pointer data-selected:bg-active"
     >
-      <TableCell className="w-10" onClick={(event) => event.stopPropagation()}>
+      <TableCell onClick={(event) => event.stopPropagation()}>
         <Checkbox
           aria-label={`${customer.name} 선택`}
           checked={selected}
@@ -59,14 +59,14 @@ export function CustomerRow({ customer, selected, onToggle, onOpen }: CustomerRo
                 {status.label}
               </Badge>
             </div>
-            {/* 좁은 화면에서는 이메일 열을 숨기고 이름 아래에 보인다. 아주 좁으면 말줄임(전체는 상세에서). */}
-            <span className="max-w-32 truncate text-caption text-muted sm:max-w-none xl:hidden">
+            {/* 좁은 화면에서는 이메일 열을 숨기고 이름 아래에 보인다. 칸보다 길면 말줄임(전체는 상세에서). */}
+            <span className="max-w-full truncate text-caption text-muted xl:hidden">
               {customer.email}
             </span>
           </div>
         </div>
       </TableCell>
-      <TableCell className="hidden text-muted xl:table-cell">{customer.email}</TableCell>
+      <TableCell className="hidden truncate text-muted xl:table-cell">{customer.email}</TableCell>
       <TableCell className="hidden sm:table-cell">
         <Badge color={status.color} size="sm">
           {status.label}
