@@ -1,7 +1,7 @@
 import { summarizeCustomers } from "../../libs/summarizeCustomers";
 import { getCustomerSummary, getCustomers } from "./customers.api";
 
-vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("next/cache", () => ({ io: async () => {} }));
 vi.mock("@/libs/simulateLatency", () => ({ simulateLatency: async () => {} }));
 
 describe("getCustomers", () => {

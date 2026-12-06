@@ -1,5 +1,4 @@
-import { cacheLife } from "next/cache";
-import { connection } from "next/server";
+import { cacheLife, io } from "next/cache";
 
 import { simulateLatency } from "@/libs/simulateLatency";
 
@@ -46,7 +45,7 @@ export async function getMonthlyOrders(): Promise<GetMonthlyOrdersResponse> {
 
 /** 최근 구매 활동. 요청마다 새로 읽으므로 부르는 쪽을 `<Suspense>`로 감싼다. */
 export async function getRecentPurchases(): Promise<GetRecentPurchasesResponse> {
-  await connection();
+  await io();
   await simulateLatency(RECENT_PURCHASES_LATENCY_MS);
 
   return { items: recentPurchasesMock, asOf: purchasesAsOf };

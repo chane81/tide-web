@@ -44,7 +44,7 @@ Cache Components의 부분 프리렌더(Partial Prerender)를 따른다.
   - `/customers` 요약 네 칸: 서버가 집계한 요약만 읽는다. 500ms
   - `/customers` 고객 표, `/customers/segments` 세그먼트 표: 고객 목록 전체를 읽는다. 1500ms
 - 한 화면에서 데이터 출처가 다르면 경계도 나눈다. 빨리 오는 영역이 느린 영역을 기다리지 않는다.
-- 런타임 경계는 `connection()`(`next/server`)로 건다. canary 문서가 권하는 `io()`는 16.4.6의 `next/server`에서 내보내지 않는다.
+- 런타임 경계는 `io()`(`next/cache`, Next.js 16.3.0+)로 건다. Cache Components 앱에서 문서가 권하는 쪽이다. `connection()`은 Cache Components를 끈 앱이나, 실제 HTTP 요청에 묶여야 한다고 드러낼 때 쓴다.
 
 ## 검토한 대안
 

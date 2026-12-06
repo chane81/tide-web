@@ -1,7 +1,6 @@
 import { getMonthlyOrders, getRecentPurchases, getSalesKpis, getSalesReport } from "./sales.api";
 
-vi.mock("next/cache", () => ({ cacheLife: () => {} }));
-vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("next/cache", () => ({ cacheLife: () => {}, io: async () => {} }));
 vi.mock("@/libs/simulateLatency", () => ({ simulateLatency: async () => {} }));
 
 describe("sales apis", () => {
