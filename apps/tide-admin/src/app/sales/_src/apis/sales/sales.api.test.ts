@@ -1,6 +1,8 @@
 import { getMonthlyOrders, getRecentPurchases, getSalesKpis, getSalesReport } from "./sales.api";
 
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
+vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("@/libs/simulateLatency", () => ({ simulateLatency: async () => {} }));
 
 describe("sales apis", () => {
   it("KPI는 매출·주문 수의 이번·비교 값을 준다", async () => {

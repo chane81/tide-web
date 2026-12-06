@@ -1,13 +1,11 @@
 import { Card } from "@tide-design/components";
+import { Suspense } from "react";
 
-import { getRecentPurchases } from "../apis/sales/sales.api";
-import { PurchaseItem } from "./PurchaseItem";
+import { PurchaseList } from "./PurchaseList";
+import { PurchaseListSkeleton } from "./PurchaseListSkeleton";
 
-/** 최근 구매 활동 피드 */
-export async function RecentPurchases() {
-  const { items, asOf } = await getRecentPurchases();
-  const now = new Date(asOf).getTime();
-
+/** 최근 구매 활동 피드. 카드와 제목은 정적 셸에 들어가고 목록만 요청 때 스트리밍된다. */
+export function RecentPurchases() {
   return (
     <Card
       render={<section aria-labelledby="recent-purchases-title" />}
@@ -16,11 +14,9 @@ export async function RecentPurchases() {
       <h2 className="text-heading-sm" id="recent-purchases-title">
         최근 구매
       </h2>
-      <ul className="divide-y divide-default">
-        {items.map((purchase) => (
-          <PurchaseItem key={purchase.id} purchase={purchase} now={now} />
-        ))}
-      </ul>
+      <Suspense fallback={<PurchaseListSkeleton />}>
+        <PurchaseList />
+      </Suspense>
     </Card>
   );
 }
