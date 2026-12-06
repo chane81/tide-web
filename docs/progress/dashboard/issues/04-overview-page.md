@@ -33,7 +33,7 @@ Spec: [../spec.md](../spec.md) (User Stories 24–30, 63)
 - 가공: `src/libs/formatCurrency`·`formatPercent`·`formatNumber`·`formatDate`(ko-KR, USD, 날짜는 UTC 고정), `getChange`(증감률·방향). 차트 x축 글자는 `OverviewMetrics/libs/formatSeriesLabel`.
 - 차트: `src/components/TrendLineChart/`(`'use client'`는 이 파일과 탭 컴포넌트뿐). Recharts 3의 `responsive` prop으로 부모 폭을 따르고, y축은 데이터 범위로 잡는다.
 - 화면: `OverviewMetrics`(tide Tabs + MRR 카드 + 보조 지표 3개), `ChangeBadge`(증가 success, 감소 danger, 같음 neutral + 숨김 글자), `QuickActions`(바로가기 2장), `TopMembers`(async 서버 컴포넌트: Avatar, 가입일, 온라인 Badge).
-- 로딩: `src/app/loading.tsx` → `src/components/PageSkeleton.tsx`(tide Skeleton으로 헤더·카드 모양). 루트 `loading`이라 다른 라우트가 자기 `loading`을 두기 전까지는 이 모양을 같이 쓴다.
+- 로딩: `src/app/loading.tsx` → `src/components/PageSkeleton.tsx`(tide Skeleton으로 헤더·카드 모양, `LoadingArea`로 300ms 뒤에 드러남. ADR 0004). 루트 `loading`이라 다른 라우트가 자기 `loading`을 두기 전까지는 이 모양을 같이 쓴다.
 
 확인:
 
