@@ -2,6 +2,7 @@ import { InlineScript } from "@tide-web/components";
 import { createThemeInitScript } from "@tide-web/libs";
 import type { Metadata, Viewport } from "next";
 
+import { pretendard } from "@/constants/fonts";
 import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/constants/theme";
 
 import "./globals.css";
@@ -23,14 +24,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // 인라인 스크립트가 hydration 전에 data-theme을 붙이므로 <html> 속성 차이는 경고하지 않는다.
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" className={pretendard.variable} suppressHydrationWarning>
       <head>
         <InlineScript html={createThemeInitScript(THEME_STORAGE_KEY, DEFAULT_THEME)} />
-        {/* Pretendard 가변 동적 subset(tide 「폰트 로드」 안내). 대시보드와 같은 버전이다. */}
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-        />
       </head>
       <body className="bg-canvas text-default antialiased">{children}</body>
     </html>
