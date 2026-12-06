@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@hookform/resolvers": "catalog:",
     "@tide-design/components": "catalog:",
     "@tide-design/icons": "catalog:",
     "@tide-web/components": "workspace:*",
@@ -20,8 +21,10 @@
     "pretendard": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
     "react-is": "catalog:",
-    "recharts": "catalog:"
+    "recharts": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "catalog:",
