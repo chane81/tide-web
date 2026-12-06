@@ -1,6 +1,7 @@
 import { getCustomers } from "./customers.api";
 
-vi.mock("next/cache", () => ({ cacheLife: () => {} }));
+vi.mock("next/server", () => ({ connection: async () => {} }));
+vi.mock("@/libs/simulateLatency", () => ({ simulateLatency: async () => {} }));
 
 describe("getCustomers", () => {
   it("세 상태가 모두 있고 id가 겹치지 않는다", async () => {

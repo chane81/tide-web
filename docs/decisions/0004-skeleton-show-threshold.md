@@ -41,6 +41,7 @@ Cache Components의 부분 프리렌더(Partial Prerender)를 따른다.
 - 지금 적용한 곳(목업이라 `simulateLatency`로 늦춘다)
   - `/` 「상위 회원」: 온라인 상태라 요청마다 읽는다. 800ms
   - `/sales` 「최근 구매」: 실시간 피드. 1200ms
+  - `/customers` 요약 + 고객 표, `/customers/segments` 세그먼트 표: 고객 목록을 요청마다 읽는다. 1000ms
 - 런타임 경계는 `connection()`(`next/server`)로 건다. canary 문서가 권하는 `io()`는 16.4.6의 `next/server`에서 내보내지 않는다.
 
 ## 검토한 대안

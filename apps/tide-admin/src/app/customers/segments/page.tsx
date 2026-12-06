@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { PageHeader } from "@/components/PageHeader";
 
-import { getCustomers } from "../_src/apis/customers/customers.api";
-import { SegmentTable } from "./_src/components/SegmentTable";
-import { summarizeSegments } from "./_src/libs/summarizeSegments";
+import { SegmentsContent } from "./_src/components/SegmentsContent";
+import { SegmentTableSkeleton } from "./_src/components/SegmentTableSkeleton";
 
 export const metadata: Metadata = { title: "세그먼트" };
 
-export default async function Page() {
-  const { items } = await getCustomers();
-
+export default function Page() {
   return (
     <>
       <PageHeader
@@ -18,7 +16,9 @@ export default async function Page() {
         description="고객을 활동과 결제 규모로 나눠 봅니다."
         breadcrumbs={[{ label: "고객" }, { label: "세그먼트" }]}
       />
-      <SegmentTable segments={summarizeSegments(items)} />
+      <Suspense fallback={<SegmentTableSkeleton />}>
+        <SegmentsContent />
+      </Suspense>
     </>
   );
 }
