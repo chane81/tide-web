@@ -59,4 +59,49 @@ describe("AddCardDialog", () => {
     expect(await screen.findByText("카드를 추가했습니다")).toBeInTheDocument();
     expect(screen.getByText(/생활비/)).toBeInTheDocument();
   });
+
+  it("비워 두고 추가하면 브라우저 말풍선 대신 칸 아래에 오류를 보이고 첫 칸으로 간다", async () => {
+    const user = userEvent.setup();
+    render(<AddCardDialog />);
+
+    await user.click(screen.getByRole("button", { name: "카드 추가" }));
+    await user.click(screen.getByRole("button", { name: "추가" }));
+
+    const number = screen.getByLabelText(/카드 번호/);
+    expect(await screen.findByText("카드 번호를 입력하세요")).toBeInTheDocument();
+    expect(screen.getByText("만료일을 입력하세요")).toBeInTheDocument();
+    expect(screen.getByText("CVC를 입력하세요")).toBeInTheDocument();
+    expect(number).toHaveAttribute("aria-invalid", "true");
+    expect(number).toHaveAccessibleDescription(/카드 번호를 입력하세요/);
+    expect(number).toHaveFocus();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("오류가 난 뒤 고쳐 치면 그 칸 오류가 바로 사라진다", async () => {
+    const user = userEvent.setup();
+    render(<AddCardDialog />);
+
+    await user.click(screen.getByRole("button", { name: "카드 추가" }));
+    await user.type(screen.getByLabelText(/카드 번호/), "4111");
+    await user.click(screen.getByRole("button", { name: "추가" }));
+    expect(await screen.findByText("카드 번호 16자리를 모두 입력하세요")).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/카드 번호/), "111111111111");
+    expect(screen.queryByText("카드 번호 16자리를 모두 입력하세요")).not.toBeInTheDocument();
+  });
+
+  it("다시 열면 지난 입력과 오류가 비어 있다", async () => {
+    const user = userEvent.setup();
+    render(<AddCardDialog />);
+
+    await user.click(screen.getByRole("button", { name: "카드 추가" }));
+    await user.type(screen.getByLabelText(/카드 번호/), "4111");
+    await user.click(screen.getByRole("button", { name: "추가" }));
+    await screen.findByText("카드 번호 16자리를 모두 입력하세요");
+    await user.click(screen.getByRole("button", { name: "취소" }));
+
+    await user.click(screen.getByRole("button", { name: "카드 추가" }));
+    expect(screen.getByLabelText(/카드 번호/)).toHaveValue("");
+    expect(screen.queryByText("카드 번호 16자리를 모두 입력하세요")).not.toBeInTheDocument();
+  });
 });
