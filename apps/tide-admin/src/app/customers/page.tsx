@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { PageHeader } from "@/components/PageHeader";
 
-import { getCustomers } from "./_src/apis/customers/customers.api";
+import { CustomerList } from "./_src/components/CustomerList";
 import { CustomerSummary } from "./_src/components/CustomerSummary";
+import { CustomerSummarySkeleton } from "./_src/components/CustomerSummarySkeleton";
 import { CustomerTable } from "./_src/components/CustomerTable";
 
 export const metadata: Metadata = { title: "고객 목록" };
 
-export default async function Page() {
-  const { items } = await getCustomers();
-
+export default function Page() {
   return (
     <>
       <PageHeader
@@ -19,8 +19,12 @@ export default async function Page() {
         breadcrumbs={[{ label: "고객" }, { label: "고객 목록" }]}
       />
       <div className="flex flex-col gap-6">
-        <CustomerSummary customers={items} />
-        <CustomerTable customers={items} />
+        <Suspense fallback={<CustomerSummarySkeleton />}>
+          <CustomerSummary />
+        </Suspense>
+        <Suspense fallback={<CustomerTable loading />}>
+          <CustomerList />
+        </Suspense>
       </div>
     </>
   );

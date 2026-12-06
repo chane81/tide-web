@@ -1,6 +1,8 @@
-import { getCustomers } from "./customers.api";
+import { summarizeCustomers } from "../../libs/summarizeCustomers";
+import { getCustomerSummary, getCustomers } from "./customers.api";
 
-vi.mock("next/cache", () => ({ cacheLife: () => {} }));
+vi.mock("next/cache", () => ({ io: async () => {} }));
+vi.mock("@/libs/simulateLatency", () => ({ simulateLatency: async () => {} }));
 
 describe("getCustomers", () => {
   it("세 상태가 모두 있고 id가 겹치지 않는다", async () => {
@@ -24,5 +26,13 @@ describe("getCustomers", () => {
     const fresh = await import("./customers.api");
 
     expect(await fresh.getCustomers()).toEqual(before);
+  });
+});
+
+describe("getCustomerSummary", () => {
+  it("고객 목록을 집계한 값과 같다", async () => {
+    const { items } = await getCustomers();
+
+    expect(await getCustomerSummary()).toEqual(summarizeCustomers(items));
   });
 });

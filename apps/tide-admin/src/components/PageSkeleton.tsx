@@ -1,10 +1,11 @@
 import { Card, Skeleton } from "@tide-design/components";
 
-/** 라우트를 불러오는 동안 보이는 자리: 헤더 + 카드 모양 */
+import { LoadingArea } from "./LoadingArea";
+
+/** 라우트를 불러오는 동안 보이는 자리: 헤더 + 카드 모양. 300ms 뒤에 드러난다. */
 export function PageSkeleton() {
   return (
-    <div aria-busy="true" aria-live="polite" className="flex flex-col gap-6">
-      <span className="sr-only">불러오는 중</span>
+    <LoadingArea delayed className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <Skeleton className="w-32" />
         <Skeleton variant="rect" className="h-9 w-48" />
@@ -26,6 +27,6 @@ export function PageSkeleton() {
           ))}
         </div>
       </div>
-    </div>
+    </LoadingArea>
   );
 }

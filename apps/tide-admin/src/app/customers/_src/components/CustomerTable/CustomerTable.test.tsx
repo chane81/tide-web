@@ -164,4 +164,14 @@ describe("CustomerTable", () => {
 
     expect(await screen.findByText("고객 1명을 내보냈습니다")).toBeInTheDocument();
   });
+
+  it("불러오는 중에는 검색·필터·머리줄은 보이되 막고, 고객 행 대신 자리만 그린다", () => {
+    render(<CustomerTable loading />);
+
+    expect(screen.getByRole("region", { name: "고객 목록" })).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("searchbox", { name: "이름·이메일 검색" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /이름/ })).toBeDisabled();
+    expect(screen.getAllByRole("row")).toHaveLength(1);
+    expect(screen.getByText("고객 목록 불러오는 중")).toBeInTheDocument();
+  });
 });

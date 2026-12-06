@@ -1,0 +1,25 @@
+/* Tailwind와 같은 층 순서를 먼저 밝혀 둔다. 이 파일이 globals.css보다 먼저 실려도 components 층이 base 위에 온다. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* 300ms 안에 끝나는 라우트 로딩은 자리 표시를 보이지 않는다(ADR 0004). */
+  .loading-area-delayed {
+    animation: loading-area-reveal 150ms ease-out 300ms both;
+  }
+
+  /* 움직임을 줄여도 지연은 지킨다. 페이드만 없앤다. */
+  @media (prefers-reduced-motion: reduce) {
+    .loading-area-delayed {
+      animation-duration: 1ms;
+    }
+  }
+
+  @keyframes loading-area-reveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

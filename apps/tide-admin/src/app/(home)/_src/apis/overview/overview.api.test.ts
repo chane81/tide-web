@@ -1,7 +1,8 @@
 import { getTopMembers } from "../members/members.api";
 import { getOverviewMetrics } from "./overview.api";
 
-vi.mock("next/cache", () => ({ cacheLife: () => {} }));
+vi.mock("next/cache", () => ({ cacheLife: () => {}, io: async () => {} }));
+vi.mock("@/libs/simulateLatency", () => ({ simulateLatency: async () => {} }));
 
 describe("getOverviewMetrics", () => {
   it("기간 네 개의 지표를 모두 돌려준다", async () => {
