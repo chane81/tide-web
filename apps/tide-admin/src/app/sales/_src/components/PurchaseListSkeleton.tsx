@@ -1,6 +1,7 @@
 import { Skeleton } from "@tide-design/components";
 
 import { LoadingArea } from "@/components/LoadingArea";
+import { SkeletonText } from "@/components/SkeletonText";
 
 // 목업 목록 길이와 맞춰 내용이 와도 카드 높이가 튀지 않게 한다.
 const ROW_COUNT = 5;
@@ -12,11 +13,11 @@ export function PurchaseListSkeleton() {
       {Array.from({ length: ROW_COUNT }, (_, i) => (
         <div key={i} className="flex items-start gap-3 py-3">
           <Skeleton variant="circle" size="sm" />
-          <div className="flex flex-1 flex-col gap-1.5 pt-0.5">
-            <Skeleton className="w-3/4 text-body-sm" />
-            <Skeleton className="w-16 text-caption" />
+          <div className="flex flex-1 flex-col gap-0.5">
+            <SkeletonText className="w-3/4 text-body-sm" />
+            <SkeletonText className="w-16 text-caption" />
           </div>
-          <Skeleton className="w-14 text-label-md" />
+          <SkeletonText className="w-14 text-label-md" />
         </div>
       ))}
     </LoadingArea>

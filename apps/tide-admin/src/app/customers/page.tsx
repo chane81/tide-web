@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CustomerList } from "./_src/components/CustomerList";
 import { CustomerSummary } from "./_src/components/CustomerSummary";
 import { CustomerSummarySkeleton } from "./_src/components/CustomerSummarySkeleton";
-import { CustomerTableSkeleton } from "./_src/components/CustomerTableSkeleton";
+import { CustomerTable } from "./_src/components/CustomerTable";
 
 export const metadata: Metadata = { title: "고객 목록" };
 
@@ -22,7 +22,7 @@ export default function Page() {
         <Suspense fallback={<CustomerSummarySkeleton />}>
           <CustomerSummary />
         </Suspense>
-        <Suspense fallback={<CustomerTableSkeleton />}>
+        <Suspense fallback={<CustomerTable loading />}>
           <CustomerList />
         </Suspense>
       </div>

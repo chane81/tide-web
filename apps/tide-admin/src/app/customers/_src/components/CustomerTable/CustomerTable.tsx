@@ -3,6 +3,7 @@
 import {
   Card,
   Checkbox,
+  Skeleton,
   Table,
   TableBody,
   TableHead,
@@ -15,11 +16,13 @@ import { PageNavigation } from "@/components/PageNavigation";
 import { toasts } from "@/libs/toasts";
 
 import type { Customer } from "../../apis/customers/customers.types";
+import { CUSTOMERS_PAGE_SIZE } from "../../constants/customers";
 import type { CustomerSortKey } from "../../libs/sortCustomers";
 import { BulkActions } from "./components/BulkActions";
 import { CustomerDetailDialog } from "./components/CustomerDetailDialog";
 import { CustomerEmptyState } from "./components/CustomerEmptyState";
 import { CustomerRow } from "./components/CustomerRow";
+import { CustomerRowSkeleton } from "./components/CustomerRowSkeleton";
 import { CustomerToolbar } from "./components/CustomerToolbar";
 import { SortableHeaderCell } from "./components/SortableHeaderCell";
 import { useCustomerTable } from "./hooks/useCustomerTable";
@@ -27,12 +30,18 @@ import { useCustomerTable } from "./hooks/useCustomerTable";
 /** 선택 열 + 이름·이메일·상태·가입일·결제 금액 */
 const COLUMN_COUNT = 6;
 
-export interface CustomerTableProps {
-  customers: Customer[];
-}
+export type CustomerTableProps =
+  | { customers: Customer[]; loading?: false }
+  | {
+      customers?: never;
+      /** 검색·필터·머리줄은 그대로 두고 수·행만 Skeleton으로 그린다(입력은 막는다). */
+      loading: true;
+    };
+
+const NO_CUSTOMERS: Customer[] = [];
 
 /** 검색·필터·정렬·페이지·다중 선택이 되는 고객 표와 일괄 동작, 고객 상세 */
-export function CustomerTable({ customers }: CustomerTableProps) {
+export function CustomerTable({ customers = NO_CUSTOMERS, loading }: CustomerTableProps) {
   const table = useCustomerTable(customers);
   const [detail, setDetail] = useState<Customer | null>(null);
   const someSelected = table.selectedCount > 0 && !table.allSelected;
@@ -59,7 +68,7 @@ export function CustomerTable({ customers }: CustomerTableProps) {
 
   return (
     <Card
-      render={<section aria-labelledby="customers-title" />}
+      render={<section aria-labelledby="customers-title" aria-busy={loading || undefined} />}
       className="flex flex-col gap-4 p-6 shadow-sm"
     >
       <div className="flex items-baseline justify-between gap-2">
@@ -67,9 +76,11 @@ export function CustomerTable({ customers }: CustomerTableProps) {
           고객 목록
         </h2>
         <p className="text-body-sm text-muted">
-          {table.resultCount === table.totalCount
-            ? `총 ${table.totalCount}명`
-            : `${table.totalCount}명 중 ${table.resultCount}명`}
+          {loading
+            ? null
+            : table.resultCount === table.totalCount
+              ? `총 ${table.totalCount}명`
+              : `${table.totalCount}명 중 ${table.resultCount}명`}
         </p>
       </div>
       <CustomerToolbar
@@ -77,6 +88,7 @@ export function CustomerTable({ customers }: CustomerTableProps) {
         status={table.status}
         onQueryChange={table.setQuery}
         onStatusChange={table.setStatus}
+        disabled={loading}
       />
       <BulkActions
         selectedCount={table.selectedCount}
@@ -97,19 +109,27 @@ export function CustomerTable({ customers }: CustomerTableProps) {
                   onChange={table.toggleAll}
                 />
               </TableHeaderCell>
-              <SortableHeaderCell {...sortProps("name")}>이름</SortableHeaderCell>
+              <SortableHeaderCell {...sortProps("name")} disabled={loading}>
+                이름
+              </SortableHeaderCell>
               <TableHeaderCell className="hidden xl:table-cell">이메일</TableHeaderCell>
               <TableHeaderCell className="hidden sm:table-cell">상태</TableHeaderCell>
-              <SortableHeaderCell {...sortProps("joinedAt")} className="hidden md:table-cell">
+              <SortableHeaderCell
+                {...sortProps("joinedAt")}
+                className="hidden md:table-cell"
+                disabled={loading}
+              >
                 가입일
               </SortableHeaderCell>
-              <SortableHeaderCell {...sortProps("totalSpent")} align="end">
+              <SortableHeaderCell {...sortProps("totalSpent")} align="end" disabled={loading}>
                 결제 금액
               </SortableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {table.page.items.length === 0 ? (
+            {loading ? (
+              Array.from({ length: CUSTOMERS_PAGE_SIZE }, (_, i) => <CustomerRowSkeleton key={i} />)
+            ) : table.page.items.length === 0 ? (
               <CustomerEmptyState colSpan={COLUMN_COUNT} onReset={table.resetFilter} />
             ) : (
               table.page.items.map((customer) => (
@@ -125,6 +145,8 @@ export function CustomerTable({ customers }: CustomerTableProps) {
           </TableBody>
         </Table>
       </div>
+      {/* 내용이 와서 페이지 번호가 생겨도 표 높이가 바뀌지 않게 자리를 잡는다. */}
+      {loading && <Skeleton variant="rect" className="mx-auto h-8 w-72 max-w-full" />}
       {table.page.pageCount > 1 && (
         <PageNavigation
           aria-label="고객 목록 페이지"
@@ -133,6 +155,7 @@ export function CustomerTable({ customers }: CustomerTableProps) {
           onPageChange={table.setPage}
         />
       )}
+      {loading && <span className="sr-only">고객 목록 불러오는 중</span>}
       <CustomerDetailDialog customer={detail} onClose={() => setDetail(null)} />
     </Card>
   );

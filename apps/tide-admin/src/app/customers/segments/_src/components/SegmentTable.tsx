@@ -1,29 +1,28 @@
 import {
-  Badge,
   Card,
-  Progress,
   Table,
   TableBody,
-  TableCell,
   TableHead,
   TableHeaderCell,
   TableRow,
 } from "@tide-design/components";
 
-import { formatCurrency } from "@/libs/formatCurrency";
-import { formatNumber } from "@/libs/formatNumber";
-import { formatPercent } from "@/libs/formatPercent";
-
+import { SEGMENTS } from "../constants/segments";
 import type { SegmentSummary } from "../libs/summarizeSegments";
+import { SegmentRow } from "./SegmentRow";
 
-export interface SegmentTableProps {
-  segments: SegmentSummary[];
-}
+export type SegmentTableProps =
+  | { segments: SegmentSummary[]; loading?: false }
+  | {
+      segments?: never;
+      /** 세그먼트 이름·설명은 그대로 두고 숫자 칸만 Skeleton으로 그린다. */
+      loading: true;
+    };
 
 /** 세그먼트별 고객 수·비중·결제 금액 표 */
-export function SegmentTable({ segments }: SegmentTableProps) {
+export function SegmentTable({ segments, loading }: SegmentTableProps) {
   return (
-    <Card className="flex flex-col gap-4 p-5">
+    <Card className="flex flex-col gap-4 p-5" aria-busy={loading || undefined}>
       <h2 className="text-heading-xs" id="segments-title">
         세그먼트별 현황
       </h2>
@@ -38,41 +37,14 @@ export function SegmentTable({ segments }: SegmentTableProps) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {segments.map((segment) => (
-            <TableRow key={segment.id}>
-              <TableCell>
-                <div className="flex flex-col items-start gap-1">
-                  <Badge size="sm" color={segment.color}>
-                    {segment.label}
-                  </Badge>
-                  <span className="text-body-sm text-muted">{segment.description}</span>
-                </div>
-              </TableCell>
-              <TableCell>{formatNumber(segment.count)}명</TableCell>
-              <TableCell className="hidden md:table-cell">
-                <div className="flex min-w-32 items-center gap-3">
-                  <Progress
-                    aria-label={`${segment.label} 비중`}
-                    value={segment.share * 100}
-                    size="sm"
-                    color={segment.color}
-                    className="flex-1"
-                  />
-                  <span className="w-12 text-end text-body-sm text-muted">
-                    {formatPercent(segment.share)}
-                  </span>
-                </div>
-              </TableCell>
-              <TableCell className="hidden sm:table-cell">
-                {formatCurrency(segment.totalSpent)}
-              </TableCell>
-              <TableCell className="hidden lg:table-cell">
-                {formatCurrency(segment.averageSpent)}
-              </TableCell>
-            </TableRow>
-          ))}
+          {loading
+            ? SEGMENTS.map((segment) => <SegmentRow key={segment.id} segment={segment} />)
+            : segments.map((segment) => (
+                <SegmentRow key={segment.id} segment={segment} stats={segment} />
+              ))}
         </TableBody>
       </Table>
+      {loading && <span className="sr-only">세그먼트 불러오는 중</span>}
     </Card>
   );
 }

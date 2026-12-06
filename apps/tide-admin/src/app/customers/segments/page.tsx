@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 
 import { SegmentsContent } from "./_src/components/SegmentsContent";
-import { SegmentTableSkeleton } from "./_src/components/SegmentTableSkeleton";
+import { SegmentTable } from "./_src/components/SegmentTable";
 
 export const metadata: Metadata = { title: "세그먼트" };
 
@@ -16,7 +16,7 @@ export default function Page() {
         description="고객을 활동과 결제 규모로 나눠 봅니다."
         breadcrumbs={[{ label: "고객" }, { label: "세그먼트" }]}
       />
-      <Suspense fallback={<SegmentTableSkeleton />}>
+      <Suspense fallback={<SegmentTable loading />}>
         <SegmentsContent />
       </Suspense>
     </>

@@ -9,6 +9,8 @@ export interface CustomerToolbarProps {
   status: CustomerStatusFilter;
   onQueryChange: (query: string) => void;
   onStatusChange: (status: CustomerStatusFilter) => void;
+  /** 고객 목록을 불러오는 동안 입력을 막는다. */
+  disabled?: boolean;
 }
 
 function isStatusFilter(value: string): value is CustomerStatusFilter {
@@ -21,6 +23,7 @@ export function CustomerToolbar({
   status,
   onQueryChange,
   onStatusChange,
+  disabled,
 }: CustomerToolbarProps) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
@@ -34,6 +37,7 @@ export function CustomerToolbar({
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           className="ps-9"
+          disabled={disabled}
         />
       </div>
       <Select
@@ -43,6 +47,7 @@ export function CustomerToolbar({
           if (isStatusFilter(value)) onStatusChange(value);
         }}
         className="sm:w-40"
+        disabled={disabled}
       >
         <SelectItem value="all">모든 상태</SelectItem>
         {CUSTOMER_STATUS_ORDER.map((s) => (

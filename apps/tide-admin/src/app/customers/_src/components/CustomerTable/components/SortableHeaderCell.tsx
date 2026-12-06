@@ -13,6 +13,7 @@ export interface SortableHeaderCellProps {
   align?: "start" | "end";
   /** 머리 칸 class(좁은 화면에서 열 숨기기 등) */
   className?: string;
+  disabled?: boolean;
 }
 
 /**
@@ -25,6 +26,7 @@ export function SortableHeaderCell({
   onSort,
   align = "start",
   className,
+  disabled,
 }: SortableHeaderCellProps) {
   const Icon =
     direction === "asc" ? ArrowUpIcon : direction === "desc" ? ArrowDownIcon : ArrowUpDownIcon;
@@ -39,7 +41,8 @@ export function SortableHeaderCell({
       <button
         type="button"
         onClick={onSort}
-        className={`inline-flex cursor-pointer items-center whitespace-nowrap gap-1 rounded-sm focus-visible:focus-ring ${
+        disabled={disabled}
+        className={`inline-flex cursor-pointer items-center disabled:cursor-default whitespace-nowrap gap-1 rounded-sm focus-visible:focus-ring ${
           direction ? "text-default" : ""
         }`}
       >

@@ -2,14 +2,14 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* 300ms 안에 끝나는 로딩은 자리 표시를 보이지 않는다(ADR 0004). */
-  .loading-area {
+  /* 300ms 안에 끝나는 라우트 로딩은 자리 표시를 보이지 않는다(ADR 0004). */
+  .loading-area-delayed {
     animation: loading-area-reveal 150ms ease-out 300ms both;
   }
 
   /* 움직임을 줄여도 지연은 지킨다. 페이드만 없앤다. */
   @media (prefers-reduced-motion: reduce) {
-    .loading-area {
+    .loading-area-delayed {
       animation-duration: 1ms;
     }
   }
