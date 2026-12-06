@@ -27,9 +27,6 @@ import { CustomerToolbar } from "./components/CustomerToolbar";
 import { SortableHeaderCell } from "./components/SortableHeaderCell";
 import { useCustomerTable } from "./hooks/useCustomerTable";
 
-/** 선택 열 + 이름·이메일·상태·가입일·결제 금액 */
-const COLUMN_COUNT = 6;
-
 export type CustomerTableProps =
   | { customers: Customer[]; loading?: false }
   | {
@@ -134,23 +131,24 @@ export function CustomerTable({ customers = NO_CUSTOMERS, loading }: CustomerTab
             </TableRow>
           </TableHead>
           <TableBody>
-            {loading ? (
-              Array.from({ length: CUSTOMERS_PAGE_SIZE }, (_, i) => <CustomerRowSkeleton key={i} />)
-            ) : table.page.items.length === 0 ? (
-              <CustomerEmptyState colSpan={COLUMN_COUNT} onReset={table.resetFilter} />
-            ) : (
-              table.page.items.map((customer) => (
-                <CustomerRow
-                  key={customer.id}
-                  customer={customer}
-                  selected={table.isSelected(customer.id)}
-                  onToggle={() => table.toggleRow(customer.id)}
-                  onOpen={() => setDetail(customer)}
-                />
-              ))
-            )}
+            {loading
+              ? Array.from({ length: CUSTOMERS_PAGE_SIZE }, (_, i) => (
+                  <CustomerRowSkeleton key={i} />
+                ))
+              : table.page.items.map((customer) => (
+                  <CustomerRow
+                    key={customer.id}
+                    customer={customer}
+                    selected={table.isSelected(customer.id)}
+                    onToggle={() => table.toggleRow(customer.id)}
+                    onOpen={() => setDetail(customer)}
+                  />
+                ))}
           </TableBody>
         </Table>
+        {!loading && table.page.items.length === 0 && (
+          <CustomerEmptyState onReset={table.resetFilter} />
+        )}
       </div>
       {/* 내용이 와서 페이지 번호가 생겨도 표 높이가 바뀌지 않게 자리를 잡는다. */}
       {loading && <Skeleton variant="rect" className="mx-auto h-8 w-72 max-w-full" />}
